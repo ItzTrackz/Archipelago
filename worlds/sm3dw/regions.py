@@ -165,19 +165,19 @@ def connect_regions(world: SM3DWWorld) -> None:
         world_crown = Region("World Crown", world.player, world.multiworld)
         world_flower.connect(world_crown, "World Flower to World Crown")
 
-    #TODO
     if world.options.golden_flag_sanity == True and world.options.goal == (Goal.option_world_1, Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown):
         world_1_golden_flags = world.get_region("World 1 Golden Flags")
+        world_1.connect(world_1_golden_flags, "World 1 to World 1 Golden Flags")
 
-    #TODO
     if world.options.boss_sanity == True and world.options.goal == (Goal.option_world_1, Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown):
         world_1_bosses = world.get_region("World 1 Bosses")
+        world_1.connect(world_1_bosses, "World 1 to World 1 Bosses")
 
     if world.options.golden_flag_sanity == True and world.options.goal == (Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown):
         world_2_golden_flags = world.get_region("World 2 Golden Flags")
         world_3_golden_flags = world.get_region("World 3 Golden Flags")
         world_4_golden_flags = world.get_region("World 4 Golden Flags")
-        world_1.connect(world_2_golden_flags, "World 1 to World 2 Golden Flags")
+        world_1_golden_flags.connect(world_2_golden_flags, "World 1 to World 2 Golden Flags")
         world_2_golden_flags.connect(world_3_golden_flags, "World 2 Golden Flags to World 3 Golden Flags")
         world_3_golden_flags.connect(world_4_golden_flags, "World 3 Golden Flags to World 4 Golden Flags")
 
@@ -185,7 +185,7 @@ def connect_regions(world: SM3DWWorld) -> None:
         world_2_bosses = world.get_region("World 2 Bosses")
         world_3_bosses = world.get_region("World 3 Bosses")
         world_4_bosses = world.get_region("World 4 Bosses")
-        world_1.connect(world_2_bosses, "World 1 to World 2 Bosses")
+        world_1_bosses.connect(world_2_bosses, "World 1 to World 2 Bosses")
         world_2_bosses.connect(world_3_bosses, "World 2 Bosses to World 3 Bosses")
         world_3_bosses.connect(world_4_bosses, "World 3 Bosses to World 4 Bosses")
 
