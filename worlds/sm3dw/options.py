@@ -18,15 +18,16 @@ class Goal(Choice):
     option_world_crown = 11
     default = 7
 
-#class RandomizeWorlds(Toggle):
-#    """
-#   Randomize the worlds in the game.
-#    You will start with a Random World that is NOT your goal world. (unless your goal world is World 1)
-#    However many worlds are in between that world and your goal world will never be more.
-#    Also the only world unlocks will be the worlds between world 1 and your goal world. 
-#    """
-#
-#    display_name = "Randomize Worlds"
+class RandomizeWorlds(Toggle):
+   """
+   Randomize the worlds in the game.
+   You will start with a Random World that is NOT your goal world. (unless your goal world is World 1)
+   However many worlds are in between that world and your goal world will never be more.
+   Also the only world unlocks will be the worlds between world 1 and your goal world. 
+   If this option is disabled, you will start in world 1 and have Progressive world unlocks that follow the worlds chronologically. 
+   """
+
+   display_name = "Randomize Worlds"
 
 class StartingCharacter(Choice):
     """
@@ -115,7 +116,7 @@ class SM3DWBonkLink(Toggle):
 @dataclass
 class SM3DWOptions(PerGameCommonOptions):
     goal: Goal
-    #randomize_worlds: RandomizeWorlds
+    randomize_worlds: RandomizeWorlds
     starting_character: StartingCharacter
     split_stars_by_world: SplitStarsByWorld
     goal_castle_access: GoalCastleAccess
@@ -129,8 +130,7 @@ class SM3DWOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Gameplay Options",
-        [Goal, #RandomizeWorlds, 
-         StartingCharacter, SplitStarsByWorld, GoalCastleAccess, GoldenFlagSanity, BossSanity, TrapPercentage],
+        [Goal, RandomizeWorlds, StartingCharacter, SplitStarsByWorld, GoalCastleAccess, GoldenFlagSanity, BossSanity, TrapPercentage],
     ),
     OptionGroup(
         "Links to the Multiworld",

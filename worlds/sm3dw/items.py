@@ -55,21 +55,26 @@ worlds = {
 }
 
 unlocks = {
-    "Plessy": ItemData(18, IC.progression, ItemGroup.UNLOCKS),
+    "Plessie": ItemData(18, IC.progression, ItemGroup.UNLOCKS),
     "P-Switches": ItemData(19, IC.progression, ItemGroup.UNLOCKS),
-    "?-! Switches": ItemData(20, IC.progression, ItemGroup.UNLOCKS),
-    "Captain Toad": ItemData(21, IC.progression, ItemGroup.UNLOCKS),
-    "Swapping Blocks": ItemData(22, IC.progression, ItemGroup.UNLOCKS),
-    "Bomb Helmets": ItemData(23, IC.progression, ItemGroup.UNLOCKS),
+    "Switch Panels": ItemData(20, IC.progression, ItemGroup.UNLOCKS),
+    "Captain Toad Levels": ItemData(21, IC.progression, ItemGroup.UNLOCKS),
+    "Beep Boxes": ItemData(22, IC.progression, ItemGroup.UNLOCKS),
+    "Cannon Boxes": ItemData(23, IC.progression, ItemGroup.UNLOCKS),
     "Double Cherry": ItemData(24, IC.progression, ItemGroup.UNLOCKS),
-    "Cat Suit": ItemData(25, IC.progression, ItemGroup.UNLOCKS),
-    "Gold Cat Suit": ItemData(26, IC.progression, ItemGroup.UNLOCKS),
+    "Super Bell": ItemData(25, IC.progression, ItemGroup.UNLOCKS),
+    "Lucky Bell": ItemData(26, IC.progression, ItemGroup.UNLOCKS),
     "Fire Flower": ItemData(27, IC.progression, ItemGroup.UNLOCKS),
-    "Boomerang Suit": ItemData(28, IC.progression, ItemGroup.UNLOCKS),
-    "Helicopter Helmet": ItemData(29, IC.progression, ItemGroup.UNLOCKS),
+    "Boomerang Flower": ItemData(28, IC.progression, ItemGroup.UNLOCKS),
+    "Propeller Box": ItemData(29, IC.progression, ItemGroup.UNLOCKS),
     "Shoe Skis": ItemData(30, IC.useful, ItemGroup.UNLOCKS),
-    "Goomba Helmet": ItemData(31, IC.useful, ItemGroup.UNLOCKS),
+    "Goomba Mask": ItemData(31, IC.useful, ItemGroup.UNLOCKS),
     "Green Star Coin Rings": ItemData(32, IC.progression, ItemGroup.UNLOCKS),
+    "Rabbits": ItemData(100, IC.progression, ItemGroup.UNLOCKS),
+    "Key Coins": ItemData(101, IC.progression, ItemGroup.UNLOCKS),
+    "Light Boxes": ItemData(102, IC.progression, ItemGroup.UNLOCKS),
+    "Super Mushrooms": ItemData(103, IC.progression, ItemGroup.UNLOCKS),
+    "Mega Mushrooms": ItemData(104, IC.progression, ItemGroup.UNLOCKS),
 }
 
 stars = {
@@ -146,24 +151,22 @@ postgame_goals = [Goal.option_world_flower, Goal.option_world_crown]
 def create_all_items(world: SM3DWWorld) -> None:
 
     itempool: list [Item] = [
-        world.create_item("Plessy"),
+        world.create_item("Plessie"),
         world.create_item("P-Switches"),
         world.create_item("?-! Switches"),
         world.create_item("Captain Toad"),
         world.create_item("Swapping Blocks"),
         world.create_item("Bomb Helmets"),
         world.create_item("Double Cherry"),
-        world.create_item("Cat Suit"),
-        world.create_item("Gold Cat Suit"),
+        world.create_item("Super Bell"),
+        world.create_item("Lucky Bell"),
         world.create_item("Fire Flower"),
-        world.create_item("Boomerang Suit"),
-        world.create_item("Helicopter Helmet"),
+        world.create_item("Boomerang Flower"),
+        world.create_item("Propeller Box"),
         world.create_item("Shoe Skis"),
         world.create_item("Goomba Helmet"),
         world.create_item("Green Star Coin Rings"),
     ]
-    # if world.options.hammer == True:
-    #     itempool.append(world.create_item(""))
 
 
     # Starting Character Option / Character Unlocks

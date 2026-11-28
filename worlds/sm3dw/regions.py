@@ -17,9 +17,11 @@ def create_and_connect_regions(world: SM3DWWorld) -> None:
 
 def create_all_regions(world: SM3DWWorld) -> None:
 
-    world_1 = Region("World 1", world.player, world.multiworld)
+    regions = []
 
-    regions = [world_1]
+    if world.options.goal == (Goal.option_world_1, Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown):
+        world_1 = Region("World 1", world.player, world.multiworld)
+        regions.append(world_1)
 
     if world.options.goal == (Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown):
         world_2 = Region("World 2", world.player, world.multiworld)

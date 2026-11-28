@@ -1,13 +1,111 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from enum import Enum
+from typing import TYPE_CHECKING, NamedTuple
 
-from BaseClasses import ItemClassification, Location
+from BaseClasses import ItemClassification, Location, LocationProgressType as LPT
 
 from . import items
 
+from .options import Goal, GoldenFlagSanity, BossSanity
+
 if TYPE_CHECKING:
     from . import SM3DWWorld
+
+class LocGroup(str, Enum):
+    WORLD_1 = "World 1"
+    WORLD_1_GOLD_FLAG = "World 1 Gold Flag"
+    WORLD_1_BOSSES = "World 1 Bosses"
+    WORLD_2 = "World 2"
+    WORLD_2_GOLD_FLAG = "World 2 Gold Flag"
+    WORLD_2_BOSSES = "World 2 Bosses"
+    WORLD_3 = "World 3"
+    WORLD_3_GOLD_FLAG = "World 3 Gold Flag"
+    WORLD_3_BOSSES = "World 3 Bosses"
+    WORLD_4 = "World 4"
+    WORLD_4_GOLD_FLAG = "World 4 Gold Flag"
+    WORLD_4_BOSSES = "World 4 Bosses"
+    WORLD_5 = "World 5"
+    WORLD_5_GOLD_FLAG = "World 5 Gold Flag"
+    WORLD_5_BOSSES = "World 5 Bosses"
+    WORLD_6 = "World 6"
+    WORLD_6_GOLD_FLAG = "World 6 Gold Flag"
+    WORLD_6_BOSSES = "World 6 Bosses"
+    WORLD_CASTLE = "World Castle"
+    WORLD_CASTLE_GOLD_FLAG = "World Castle Gold Flag"
+    WORLD_CASTLE_BOSSES = "World Castle Bosses"
+    WORLD_BOWSER = "World Bowser"
+    WORLD_BOWSER_GOLD_FLAG = "World Bowser Gold Flag"
+    WORLD_BOWSER_BOSSES = "World Bowser Bosses"
+    WORLD_STAR = "World Star"
+    WORLD_STAR_GOLD_FLAG = "World Star Gold Flag"
+    WORLD_STAR_BOSSES = "World Star Bosses"
+    WORLD_MUSHROOM = "World Mushroom"
+    WORLD_MUSHROOM_GOLD_FLAG = "World Mushroom Gold Flag"
+    WORLD_MUSHROOM_BOSSES = "World Mushroom Bosses"
+    WORLD_FLOWER = "World Flower"
+    WORLD_FLOWER_GOLD_FLAG = "World Flower Gold Flag"
+    WORLD_FLOWER_BOSSES = "World Flower Bosses"
+    WORLD_CROWN = "World Crown"
+    WORLD_CROWN_GOLD_FLAG = "World Crown Gold Flag"
+    WORLD_CROWN_BOSSES = "World Crown Bosses"
+
+
+class LocData(NamedTuple):
+    id: int
+    group: LocGroup
+    location_type: LPT = LPT.DEFAULT
+
+
+world_1_locations = {
+    **{
+        name: LocData(id=i + 1, group=LocGroup.WORLD_1)
+        for i, name in enumerate([
+            *(f"1-{lv + 1}: Green Star {i + 1}" for lv in range(6) for i in range(3)),
+            *(f"1-{lv + 1}: Stamp" for lv in range(6)),
+            *(f"1-{lv + 1}: Level Clear" for lv in range(6)),
+        ])
+    },
+
+    **{
+        name: LocData(id=i, group=LocGroup.WORLD_1)
+        for i, name in enumerate([
+            *(f"1-Captain Toad: Green Star {i + 1}" for i in range(5)),
+        ], start=31)
+    },
+
+    "1-A: Green Star": LocData(id=36, group=LocGroup.WORLD_1),
+
+    **{
+        name: LocData(id=i, group=LocGroup.WORLD_1)
+        for i, name in enumerate([
+            *(f"1-Castle: Green Star {i + 1}" for i in range(3)),
+        ], start=37)
+    },
+
+    "1-Castle: Stamp": LocData(id=40, group=LocGroup.WORLD_1),
+
+    **{
+        name: LocData(id=i, group=LocGroup.WORLD_1)
+        for i, name in enumerate([
+            *(f"1-{lv}: Level Clear" for lv in ["Castle", "Captain Toad", "A"]),
+        ], start=41)
+    },
+}
+
+world_2_locations = {
+    **{
+        name: LocData(id=i + 39, group=LocGroup.WORLD_2)
+        for i, name in enumerate([
+            *(f"2-{lv + 1}: Green Star {i + 1}" for lv in range(5) for i in range(3)),
+            *(f"2-{lv + 1}: Stamp" for lv in range(5)),
+            *(f"2-{lv + 1}: Level Clear" for lv in range(5)),
+        ])
+    }
+}
+
+
+
 
 LOCATION_NAME_TO_ID = {
     #World 1
@@ -56,7 +154,6 @@ LOCATION_NAME_TO_ID = {
     "1-Captain Toad: Green Star 3": 36,
     "1-Captain Toad: Green Star 4": 37,
     "1-Captain Toad: Green Star 5": 38,
-    "1-1: Level Clear": 282,
     #World 2
     "2-1: Green Star 1": 39,
     "2-1: Green Star 2": 40,
@@ -96,7 +193,6 @@ LOCATION_NAME_TO_ID = {
     "2-Tank: Level Clear": 288,
     "2-A: Green Star": 69,
     "2-A: Big Galoombas Killed": 70,
-    "2-1: Level Clear": 289,
     "2-Mystery House: Green Star 1": 71,
     "2-Mystery House: Green Star 2": 72,
     "2-Mystery House: Green Star 3": 73,
@@ -743,7 +839,78 @@ def create_all_locations(world: SM3DWWorld) -> None:
     create_events(world)
 
 def create_regular_locations(world: SM3DWWorld) -> None:
+
+    world_map = world.get_region("World Map")
+
     world_1 = world.get_region("World 1")
+    world_2 = world.get_region("World 2")
+    world_3 = world.get_region("World 3")
+    world_4 = world.get_region("World 4")
+    world_5 = world.get_region("World 5")
+    world_6 = world.get_region("World 6")
+    world_castle = world.get_region("World Castle")
+    world_bowser = world.get_region("World Bowser")
+    world_star = world.get_region("World Star")
+    world_mushroom = world.get_region("World Mushroom")
+    world_flower = world.get_region("World Flower")
+    world_crown = world.get_region("World Crown")
+    world_1_golden_flags = world.get_region("World 1 Golden Flags")
+    world_2_golden_flags = world.get_region("World 2 Golden Flags")
+    world_3_golden_flags = world.get_region("World 3 Golden Flags")
+    world_4_golden_flags = world.get_region("World 4 Golden Flags")
+    world_5_golden_flags = world.get_region("World 5 Golden Flags")
+    world_6_golden_flags = world.get_region("World 6 Golden Flags")
+    world_castle_golden_flags = world.get_region("World Castle Golden Flags")
+    world_bowser_golden_flags = world.get_region("World Bowser Golden Flags")
+    world_star_golden_flags = world.get_region("World Star Golden Flags")
+    world_mushroom_golden_flags = world.get_region("World Mushroom Golden Flags")
+    world_flower_golden_flags = world.get_region("World Flower Golden Flags")
+    world_crown_golden_flags = world.get_region("World Crown Golden Flags")
+    world_1_bosses = world.get_region("World 1 Bosses")
+    world_2_bosses = world.get_region("World 2 Bosses")
+    world_3_bosses = world.get_region("World 3 Bosses")
+    world_4_bosses = world.get_region("World 4 Bosses")
+    world_5_bosses = world.get_region("World 5 Bosses")
+    world_6_bosses = world.get_region("World 6 Bosses")
+    world_castle_bosses = world.get_region("World Castle Bosses")
+    world_bowser_bosses = world.get_region("World Bowser Bosses")
+    world_star_bosses = world.get_region("World Star Bosses")
+    world_mushroom_bosses = world.get_region("World Mushroom Bosses")
+    world_flower_bosses = world.get_region("World Flower Bosses")
+    world_crown_bosses = world.get_region("World Crown Bosses")
+
+
+    if world.option.randomize_worlds and world.option.goal.value == world.option.world_1 :
+        
+        world_1_green_stars = get_location_names_with_ids([f"1-{lv + 1}: Green Star {i + 1}" for lv in range(10) for i in range(3)]) 
+        world_1_stamps = get_location_names_with_ids([f"1-{lv + 1}: Stamp" for lv in range(10)])
+        world_1_level_clears = get_location_names_with_ids([f"1-{lv + 1}: Level Clear" for lv in range(10)])
+
+        world_1_captain_toad_green_stars = get_location_names_with_ids([f"1-Captain Toad: Green Star {i}" for i in range(5)])
+        
+        world_1_a_green_star = get_location_names_with_ids(["1-A: Green Star"])
+        
+        world_1_castle_green_stars = get_location_names_with_ids([f"1-Castle: Green Star {i}" for i in range(3)])
+        world_1_castle_stamp = get_location_names_with_ids(["1-Castle: Stamp"])
+        
+        world_1_special_levels_level_clears = get_location_names_with_ids([f"1-{lv}: Level Clear" for lv in ["Castle", "Captain Toad", "A"]])
+
+        world_1.add_locations(world_1_green_stars, SM3DWLocation)
+        world_1.add_locations(world_1_stamps, SM3DWLocation)
+        world_1.add_locations(world_1_level_clears, SM3DWLocation)
+        world_1.add_locations(world_1_captain_toad_green_stars, SM3DWLocation)
+        world_1.add_locations(world_1_a_green_star, SM3DWLocation)
+        world_1.add_locations(world_1_castle_green_stars, SM3DWLocation)
+        world_1.add_locations(world_1_castle_stamp, SM3DWLocation)
+        world_1.add_locations(world_1_special_levels_level_clears, SM3DWLocation)
+
+
+    if world.option.randomize_worlds and world.option.goal.value == (Goal.option_world_1, Goal.option_world_4) :
+    
+
+    
+    
 
 def create_events(world: SM3DWWorld) -> None:
+    #Make it so when you beat a level, it unlocks the next level in the world. This is done by creating an event for each level that unlocks the next level.
     world_1 = world.get_region("World 1")
