@@ -2,15 +2,14 @@ from __future__ import annotations
 
 from enum import Enum
 from typing import TYPE_CHECKING, NamedTuple
+import re
 
 from BaseClasses import ItemClassification, Location, LocationProgressType as LPT
 
 from . import items
 
 from .options import Goal, GoldenFlagSanity, BossSanity
-
-if TYPE_CHECKING:
-    from . import SM3DWWorld
+from . import SM3DWWorld
 
 class LocGroup(str, Enum):
     WORLD_1 = "World 1"
@@ -53,67 +52,93 @@ class LocGroup(str, Enum):
 
 class LocData(NamedTuple):
     id: int
-    group: LocGroup
     location_type: LPT = LPT.DEFAULT
 
-
-world_1_locations = {
-    **{
-        name: LocData(id=i + 1, group=LocGroup.WORLD_1)
-        for i, name in enumerate([
-            *(f"1-{lv + 1}: Green Star {i + 1}" for lv in range(6) for i in range(3)),
-            *(f"1-{lv + 1}: Stamp" for lv in range(6)),
-            *(f"1-{lv + 1}: Level Clear" for lv in range(6)),
-        ])
-    },
-
-    **{
-        name: LocData(id=i, group=LocGroup.WORLD_1)
-        for i, name in enumerate([
-            *(f"1-Captain Toad: Green Star {i + 1}" for i in range(5)),
-        ], start=31)
-    },
-
-    "1-A: Green Star": LocData(id=36, group=LocGroup.WORLD_1),
-
-    **{
-        name: LocData(id=i, group=LocGroup.WORLD_1)
-        for i, name in enumerate([
-            *(f"1-Castle: Green Star {i + 1}" for i in range(3)),
-        ], start=37)
-    },
-
-    "1-Castle: Stamp": LocData(id=40, group=LocGroup.WORLD_1),
-
-    **{
-        name: LocData(id=i, group=LocGroup.WORLD_1)
-        for i, name in enumerate([
-            *(f"1-{lv}: Level Clear" for lv in ["Castle", "Captain Toad", "A"]),
-        ], start=41)
-    },
-}
-
-world_2_locations = {
-    **{
-        name: LocData(id=i + 39, group=LocGroup.WORLD_2)
-        for i, name in enumerate([
-            *(f"2-{lv + 1}: Green Star {i + 1}" for lv in range(5) for i in range(3)),
-            *(f"2-{lv + 1}: Stamp" for lv in range(5)),
-            *(f"2-{lv + 1}: Level Clear" for lv in range(5)),
-        ])
+world_levels = { #all normal levels that give 3 stars, level clear, and a stamp
+    "World 1": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-Castle"], 
+    "World 2": ["2-1", "2-2", "2-3", "2-4", "2-5", "2-Tank"], 
+    "World 3": ["3-1", "3-2", "3-3", "3-4", "3-5", "3-6", "3-7", "3-Train"],
+    "World 4": ["4-1", "4-2", "4-3", "4-4", "4-5", "4-Castle"],
+    "World 5": ["5-1", "5-2", "5-3", "5-4", "5-5", "5-6", "5-7", "5-Castle"],
+    "World 6": ["6-1", "6-2", "6-3", "6-4", "6-5", "6-6", "6-7", "6-Tank"],
+    "World Castle": ["Castle-1", "Castle-2", "Castle-3", "Castle-4", "Castle-5", "Castle-6", "Castle-7", "Castle-Castle"],
+    "World Bowser": ["Bowser-1", "Bowser-2", "Bowser-3", "Bowser-4", "Bowser-5", "Bowser-6", "Bowser-7", "Bowser-Train", "Bowser-Castle"],
+    "World Star": ["Star-1", "Star-2", "Star-3", "Star-4", "Star-5", "Star-6", "Star-7", "Star-8", "Star-9"],
+    "World Mushroom": ["Mushroom-1", "Mushroom-2", "Mushroom-3", "Mushroom-4", "Mushroom-5", "Mushroom-6", "Mushroom-7"],
+    "World Flower":["Flower-1", "Flower-2", "Flower-3", "Flower-4", "Flower-5", "Flower-6", "Flower-7", "Flower-8", "Flower-9", "Flower-10", "Flower-11", "Flower-12",],
+    "World Crown": ["Crown-Crown (CHAMPIONS ROAD)"]
     }
-}
+yeshello = 0 # This is the Location ID
+
+
+world_1_locations = { 
+    **{ f"{level} - Green Star {star}": LocData(yeshello + i + 1) for star in range(1, 4) for i, (level) in enumerate(world_levels["World 1"]) }, 
+    **{ f"{level} - Stamp": LocData(yeshello + i + 1) for i, (level) in enumerate(world_levels["World 1"]) },
+    **{ f"{level} - Level Clear": LocData(yeshello + i + 1) for i, (level) in enumerate(world_levels["World 1"]) },
+
+    **{f"1-Captain Toad - Green Star {star}": LocData(yeshello + i + 1) for star in range(1, 6) for i in range(1, 6)},
+    "1-Captain Toad - Level Clear": LocData(yeshello + 1),
+
+
+    }
+# extra levels 
+
+
+
+
+# def location_name_with_id(levelv: str): 
+#     global yeshello
+    
+#     if not SM3DWWorld.options.golden_flag_sanity.value == 0: #without flag sanity
+#         level =  {**{f"{levelv}: Green Star {i + 1}": LocData(yeshello + i)
+#             for i in range(3)},
+            
+#             f"{levelv}: Stamp": yeshello + 3,
+        
+#             f"{levelv}: Level Clear": yeshello + 4
+#             }
+#         yeshello += 5
+
+#     if SM3DWWorld.options.golden_flag_sanity.value: #with flag sanity
+#         level =  {**{f"{levelv}: Green Star {i + 1}": LocData(yeshello + i)
+#           for i in range(3)},
+                    
+#             f"{levelv}: Stamp": yeshello + 3,
+                
+#             f"{levelv}: Level Clear": yeshello + 4,
+
+#             f"{levelv}: Gold Flag":  yeshello + 5
+#             }
+#         yeshello += 6 # AWESOME variable name i must say
+#     return level
+
+
+# level_locations = {}
+
+
+
+
+
+# for levels in world_levels.values():
+#     for level in levels:
+#         level_locations[level] = location_name_with_id(level)
+
+# #create locations for each level in each world
+
+
+
 
 
 
 
 LOCATION_NAME_TO_ID = {
     #World 1
+    "1-1: Gold Flag": 5,
     "1-1: Green Star 1": 1,
     "1-1: Green Star 2": 2,
     "1-1: Green Star 3": 3,
     "1-1: Stamp": 4,
-    "1-1: Gold Flag": 5,
+    
     "1-1: Level Clear": 275,
     "1-2: Green Star 1": 6,
     "1-2: Green Star 2": 7,
