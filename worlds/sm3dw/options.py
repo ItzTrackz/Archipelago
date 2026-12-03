@@ -102,8 +102,8 @@ class TrapPercentage(Range):
 
 #Links
 
-class SM3DWDeathLink(DeathLink):
-    __doc__ = DeathLink.__doc__+ "/n     In Super Mario 3D World, Mario dying in any way will send a DeathLink."
+# class SM3DWDeathLink(DeathLink):
+#     __doc__ = DeathLink.__doc__+ "/n     In Super Mario 3D World, Mario dying in any way will send a DeathLink."
 
 class SM3DWBonkLink(Toggle):
     """
@@ -123,7 +123,7 @@ class SM3DWOptions(PerGameCommonOptions):
     golden_flag_sanity: GoldenFlagSanity
     boss_sanity: BossSanity
     trap_percentage: TrapPercentage
-    death_link: SM3DWDeathLink
+    # death_link: SM3DWDeathLink
     bonk_link: SM3DWBonkLink
     
 
@@ -134,6 +134,6 @@ option_groups = [
     ),
     OptionGroup(
         "Links to the Multiworld",
-        [SM3DWDeathLink, SM3DWBonkLink],
+        [SM3DWBonkLink],
     ),
 ]
