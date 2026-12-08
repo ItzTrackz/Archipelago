@@ -3,7 +3,8 @@ from typing import Any
 from worlds.AutoWorld import World
 
 from . import items, locations, regions, rules, options
-from .options import SM3DWOptions, option_groups#, option_presets
+from .options import SM3DWOptions, option_groups
+#, option_presets
 
 from BaseClasses import Tutorial
 from worlds.AutoWorld import WebWorld
@@ -50,8 +51,8 @@ class SM3DWWorld(World):
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
 
-    def set_rules(self) -> None:
-        rules.set_all_rules(self)
+    # def set_rules(self) -> None:
+    #     rules.set_all_rules(self)
 
     def create_items(self) -> None:
         items.create_all_items(self)
