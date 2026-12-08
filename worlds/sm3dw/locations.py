@@ -12,45 +12,6 @@ from .options import Goal, GoldenFlagSanity, BossSanity
 if TYPE_CHECKING:
     from . import SM3DWWorld
 
-class LocGroup(str, Enum):
-    WORLD_1 = "World 1"
-    WORLD_1_GOLD_FLAG = "World 1 Gold Flag"
-    WORLD_1_BOSSES = "World 1 Bosses"
-    WORLD_2 = "World 2"
-    WORLD_2_GOLD_FLAG = "World 2 Gold Flag"
-    WORLD_2_BOSSES = "World 2 Bosses"
-    WORLD_3 = "World 3"
-    WORLD_3_GOLD_FLAG = "World 3 Gold Flag"
-    WORLD_3_BOSSES = "World 3 Bosses"
-    WORLD_4 = "World 4"
-    WORLD_4_GOLD_FLAG = "World 4 Gold Flag"
-    WORLD_4_BOSSES = "World 4 Bosses"
-    WORLD_5 = "World 5"
-    WORLD_5_GOLD_FLAG = "World 5 Gold Flag"
-    WORLD_5_BOSSES = "World 5 Bosses"
-    WORLD_6 = "World 6"
-    WORLD_6_GOLD_FLAG = "World 6 Gold Flag"
-    WORLD_6_BOSSES = "World 6 Bosses"
-    WORLD_CASTLE = "World Castle"
-    WORLD_CASTLE_GOLD_FLAG = "World Castle Gold Flag"
-    WORLD_CASTLE_BOSSES = "World Castle Bosses"
-    WORLD_BOWSER = "World Bowser"
-    WORLD_BOWSER_GOLD_FLAG = "World Bowser Gold Flag"
-    WORLD_BOWSER_BOSSES = "World Bowser Bosses"
-    WORLD_STAR = "World Star"
-    WORLD_STAR_GOLD_FLAG = "World Star Gold Flag"
-    WORLD_STAR_BOSSES = "World Star Bosses"
-    WORLD_MUSHROOM = "World Mushroom"
-    WORLD_MUSHROOM_GOLD_FLAG = "World Mushroom Gold Flag"
-    WORLD_MUSHROOM_BOSSES = "World Mushroom Bosses"
-    WORLD_FLOWER = "World Flower"
-    WORLD_FLOWER_GOLD_FLAG = "World Flower Gold Flag"
-    WORLD_FLOWER_BOSSES = "World Flower Bosses"
-    WORLD_CROWN = "World Crown"
-    WORLD_CROWN_GOLD_FLAG = "World Crown Gold Flag"
-    WORLD_CROWN_BOSSES = "World Crown Bosses"
-
-
 class LocData(NamedTuple):
     id: int
     location_type: LPT = LPT.DEFAULT
@@ -90,28 +51,6 @@ def location_name_with_id(levelv: str, world: SM3DWWorld):
     return level
 
 
-
-
-
-
-location_table: Dict[str, LocData] = {
-    **level_locations
-}
-
-
-
-
-
-# #create locations for each level in each world
-
-
-
-
-
-
-
-
-
 class SM3DWLocation(Location):
     game = "Super Mario 3D World"
 
@@ -131,14 +70,18 @@ postgame_goals = [Goal.option_world_flower, Goal.option_world_crown]
 def create_regular_locations(world: SM3DWWorld) -> None:
     
     level_locations = {}
-
+    
     for levels in world_levels.values():
         for level in levels:
             level_locations[level] = location_name_with_id(level, world)
 
+    location_table: Dict[str, LocData] = {
+    **level_locations
+    }
 
 
-
+    global LOCATION_NAME_TO_ID
+    
     LOCATION_NAME_TO_ID = {
     **{location_name: data.id for location_name, data in location_table.items()},
     #World 1
@@ -259,6 +202,8 @@ def create_regular_locations(world: SM3DWWorld) -> None:
     }
 
 
+    def get_location_names_with_ids(location_names: list[str]) -> dict[str, int]:
+        return {location_name: LOCATION_NAME_TO_ID[location_name] for location_name in location_names} 
 
 
 
