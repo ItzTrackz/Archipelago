@@ -153,10 +153,10 @@ def create_all_items(world: SM3DWWorld) -> None:
     itempool: list [Item] = [
         world.create_item("Plessie"),
         world.create_item("P-Switches"),
-        world.create_item("?-! Switches"),
-        world.create_item("Captain Toad"),
-        world.create_item("Swapping Blocks"),
-        world.create_item("Bomb Helmets"),
+        world.create_item("Switch Panels"),
+        world.create_item("Captain Toad Levels"),
+        world.create_item("Beep Boxes"),
+        world.create_item("Cannon Boxes"),
         world.create_item("Double Cherry"),
         world.create_item("Super Bell"),
         world.create_item("Lucky Bell"),
@@ -164,8 +164,13 @@ def create_all_items(world: SM3DWWorld) -> None:
         world.create_item("Boomerang Flower"),
         world.create_item("Propeller Box"),
         world.create_item("Shoe Skis"),
-        world.create_item("Goomba Helmet"),
+        world.create_item("Goomba Mask"),
         world.create_item("Green Star Coin Rings"),
+        world.create_item("Rabbits"),
+        world.create_item("Key Coins"),
+        world.create_item("Light Boxes"),
+        world.create_item("Super Mushrooms"),
+        world.create_item("Mega Mushrooms"),
     ]
 
 
@@ -195,93 +200,10 @@ def create_all_items(world: SM3DWWorld) -> None:
             itempool.append(world.create_item(character))
 
 
-    #World Stars
-    if world.options.split_stars_by_world.value and world.options.goal.value in all_worlds_goals:
-        #itempool.append(world.create_item("World 1 Star"))
-        #loop that 24
-        for i in range(24):
-            itempool.append(world.create_item("World 1 Star"))
-    
-    elif world.options.split_stars_by_world.value and world.options.goal.value in post_world_1_goals:
+    #Stars
+    for i in range(world.options.total_stars.value):
+        itempool.append(world.create_item("Star"))
 
-        for i in range(24):
-            itempool.append(world.create_item("World 2 Star"))
-        #loop 24
-        
-        for i in range(31):
-            itempool.append(world.create_item("World 3 Star"))
-        #loop 31
-
-        for i in range(30):
-            itempool.append(world.create_item("World 4 Star"))
-        #loop 30
-
-    elif world.options.split_stars_by_world.value and world.options.goal.value in post_world_4_goals:
-        for i in range(31):
-            itempool.append(world.create_item("World 5 Star"))
-        #loop 31
-
-        for i in range(32):
-            itempool.append(world.create_item("World 6 Star"))
-        #loop 32
-
-        for i in range(32):
-            itempool.append(world.create_item("World Castle Star"))
-        #loop 32
-
-    elif world.options.split_stars_by_world.value and world.options.goal.value in post_world_castle_goals:
-        for i in range(39):
-            itempool.append(world.create_item("World Bowser Star"))
-        #loop 39
-
-    elif world.options.split_stars_by_world.value and world.options.goal.value == postgame_goals:
-        for i in range(32):
-            itempool.append(world.create_item("World Star Star"))
-        #loop 32
-
-        for i in range(31):
-            itempool.append(world.create_item("World Flower Star"))
-        #loop 31
-
-        for i in range(36):
-            itempool.append(world.create_item("World Mushroom Star"))
-        #loop 36
-
-    elif world.options.split_stars_by_world.value and world.options.goal.value == Goal.option_world_crown:
-        for i in range(38):
-            itempool.append(world.create_item("World Crown Star"))
-        #loop 38
-
-    elif not world.options.split_stars_by_world.value and world.options.goal.value == Goal.option_world_1:
-        for i in range(24):
-            itempool.append(world.create_item("Star"))
-        #loop 24
-
-    elif not world.options.split_stars_by_world.value and world.options.goal.value == Goal.option_world_4:
-        for i in range(109):
-            itempool.append(world.create_item("Star"))
-        #loop 109
-    
-    elif not world.options.split_stars_by_world.value and world.options.goal.value == Goal.option_world_castle:
-        for i in range(204):
-            itempool.append(world.create_item("Star"))
-        #loop 204
-
-    elif not world.options.split_stars_by_world.value and world.options.goal.value == Goal.option_world_bowser:
-        for i in range(243):
-            itempool.append(world.create_item("Star"))
-        #loop 243
-    
-    elif not world.options.split_stars_by_world and world.options.goal.value == Goal.option_world_flower:
-        for i in range(342):
-            itempool.append(world.create_item("Star"))
-        #loop 243 + Star (32) + Flower (31) + Mushroom (36)
-
-    elif not world.options.split_stars_by_world.value and world.options.goal.value == Goal.option_world_crown:
-        for i in range(380):
-            itempool.append(world.create_item("Star"))
-        #loop 243 + Star (32) + Flower (31) + Mushroom (36) + Crown (38)
-    
     #Randomize Worlds
     if world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_1:
         itempool.append(world.create_item("World 1"))
@@ -800,11 +722,11 @@ def create_all_items(world: SM3DWWorld) -> None:
             itempool.append(world.create_item("World Crown"))
     
     elif not world.options.randomize_worlds and world.options.goal.value == Goal.option_world_1:
-        starting_progressive_world = world.create.item("Progressive World")
+        starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
     
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_4:
-        starting_progressive_world = world.create.item("Progressive World")
+        starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
         itempool.append(world.create_item("Progressive World"))
@@ -812,7 +734,7 @@ def create_all_items(world: SM3DWWorld) -> None:
         itempool.append(world.create_item("Progressive World"))
     
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_castle:
-        starting_progressive_world = world.create.item("Progressive World")
+        starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
         itempool.append(world.create_item("Progressive World"))
@@ -823,7 +745,7 @@ def create_all_items(world: SM3DWWorld) -> None:
         itempool.append(world.create_item("Progressive World"))
     
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_bowser:
-        starting_progressive_world = world.create.item("Progressive World")
+        starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
         itempool.append(world.create_item("Progressive World"))
@@ -835,7 +757,7 @@ def create_all_items(world: SM3DWWorld) -> None:
         itempool.append(world.create_item("Progressive World"))
     
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_flower:
-        starting_progressive_world = world.create.item("Progressive World")
+        starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
         itempool.append(world.create_item("Progressive World"))
@@ -850,7 +772,7 @@ def create_all_items(world: SM3DWWorld) -> None:
         itempool.append(world.create_item("Progressive World"))
 
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_crown:
-        starting_progressive_world = world.create.item("Progressive World")
+        starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
         itempool.append(world.create_item("Progressive World"))
@@ -865,7 +787,13 @@ def create_all_items(world: SM3DWWorld) -> None:
         itempool.append(world.create_item("Progressive World"))
         itempool.append(world.create_item("Progressive World"))
     
-    
+    # number_of_items = len(itempool)
+    # number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
+    # needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
+    # itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
+
+    # Submit to multiworld
+    world.multiworld.itempool += itempool
         
             
             

@@ -30,7 +30,7 @@ world_levels = { #all normal levels that give 3 stars, level clear, and a stamp
     "World Flower":["Flower-1", "Flower-2", "Flower-3", "Flower-4", "Flower-5", "Flower-6", "Flower-7", "Flower-8", "Flower-9", "Flower-10", "Flower-11", "Flower-12",],
     "World Crown": ["Crown-Crown (CHAMPIONS ROAD)"]
     }
-yeshello = 0 # This is the Location ID
+yeshello = 100000 # This is the Location ID
 
 def location_name_with_id(levelv: str, world: SM3DWWorld): 
     global yeshello
@@ -50,40 +50,7 @@ def location_name_with_id(levelv: str, world: SM3DWWorld):
 
     return level
 
-
-class SM3DWLocation(Location):
-    game = "Super Mario 3D World"
-
-def get_location_names_with_ids(location_names: list[str]) -> dict[str, int]:
-    return {location_name: LOCATION_NAME_TO_ID[location_name] for location_name in location_names} 
-
-def create_all_locations(world: SM3DWWorld) -> None:
-    create_regular_locations(world)
-    #create_events(world)
-
-all_worlds_goals = [Goal.option_world_1, Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
-post_world_1_goals = [Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
-post_world_4_goals = [Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
-post_world_castle_goals = [Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
-postgame_goals = [Goal.option_world_flower, Goal.option_world_crown]
-
-def create_regular_locations(world: SM3DWWorld) -> None:
-    
-    level_locations = {}
-    
-    for levels in world_levels.values():
-        for level in levels:
-            level_locations[level] = location_name_with_id(level, world)
-
-    location_table: Dict[str, LocData] = {
-    **level_locations
-    }
-
-
-    global LOCATION_NAME_TO_ID
-    
-    LOCATION_NAME_TO_ID = {
-    **{location_name: data.id for location_name, data in location_table.items()},
+LOCATION_NAME_TO_ID = {
     #World 1
     "1-A: Green Star": 32,
     "1-A: Chargin' Chucks Killed": 33,
@@ -201,29 +168,47 @@ def create_regular_locations(world: SM3DWWorld) -> None:
     "Crown-Mystery House: Level Clear": 701,
     }
 
+class SM3DWLocation(Location):
+    game = "Super Mario 3D World"
 
+def get_location_names_with_ids(location_names: list[str]) -> dict[str, int]:
+    return {location_name: LOCATION_NAME_TO_ID[location_name] for location_name in location_names} 
+
+def create_all_locations(world: SM3DWWorld) -> None:
+    create_regular_locations(world)
+    #create_events(world)
+
+all_worlds_goals = [Goal.option_world_1, Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
+post_world_1_goals = [Goal.option_world_4, Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
+post_world_4_goals = [Goal.option_world_castle, Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
+post_world_castle_goals = [Goal.option_world_bowser, Goal.option_world_flower, Goal.option_world_crown]
+postgame_goals = [Goal.option_world_flower, Goal.option_world_crown]
+
+def create_regular_locations(world: SM3DWWorld) -> None:
+    
+    level_locations = {}
+    
+    for levels in world_levels.values():
+        for level in levels:
+            level_locations[level] = location_name_with_id(level, world)
+
+    location_table: Dict[str, LocData] = {
+    **level_locations
+    }
+    
     def get_location_names_with_ids(location_names: list[str]) -> dict[str, int]:
         return {location_name: LOCATION_NAME_TO_ID[location_name] for location_name in location_names} 
-
-
 
 
     world_map = world.get_region("World Map")
 
     world_1 = world.get_region("World 1")
-    
-    world_castle_bosses = world.get_region("World Castle Bosses")
-    world_bowser_bosses = world.get_region("World Bowser Bosses")
-    world_star_bosses = world.get_region("World Star Bosses")
-    world_mushroom_bosses = world.get_region("World Mushroom Bosses")
-    world_flower_bosses = world.get_region("World Flower Bosses")
-    world_crown_bosses = world.get_region("World Crown Bosses")
 
 
     for level in world_levels["World 1"]:
         world_1.add_locations(level_locations[level], SM3DWLocation)
 
-    if world.option.goal.value == post_world_1_goals: 
+    if world.options.goal.value in post_world_1_goals: 
         world_2 = world.get_region("World 2")
         world_3 = world.get_region("World 3")
         world_4 = world.get_region("World 4")
@@ -237,7 +222,7 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         for level in world_levels["World 4"]:
             world_4.add_locations(level_locations[level], SM3DWLocation)
 
-    if world.option.goal.value == post_world_4_goals:
+    if world.options.goal.value in post_world_4_goals:
         world_5 = world.get_region("World 5")
         world_6 = world.get_region("World 6")
         
@@ -247,7 +232,7 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         for level in world_levels["World 6"]:
             world_6.add_locations(level_locations[level], SM3DWLocation)
 
-    if world.option.goal.value == post_world_castle_goals:
+    if world.options.goal.value in post_world_castle_goals:
         world_castle = world.get_region("World Castle")
         world_bowser = world.get_region("World Bowser")
         
@@ -255,7 +240,7 @@ def create_regular_locations(world: SM3DWWorld) -> None:
             world_castle.add_locations(level_locations[level], SM3DWLocation)
         for level in world_levels["World Bowser"]:
             world_bowser.add_locations(level_locations[level], SM3DWLocation)
-    if world.option.goal.value == postgame_goals:
+    if world.options.goal.value in postgame_goals:
         world_star = world.get_region("World Star")
         world_mushroom = world.get_region("World Mushroom")
         world_flower = world.get_region("World Flower")
@@ -273,30 +258,33 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         for level in world_levels["World Crown"]:
             world_crown.add_locations(level_locations[level], SM3DWLocation)
 
+    global LOCATION_NAME_TO_ID
+    LOCATION_NAME_TO_ID |= level_locations
+    
     #boss sanity bs
 
     #World 1 Bosses
-    if world.option.boss_sanity.value == 1 or world.option.boss_sanity.value == 3: #1 is big bosses 2 is little bosses 3 is both
+    if world.options.boss_sanity.value == 1 or world.options.boss_sanity.value == 3: #1 is big bosses 2 is little bosses 3 is both
         world_1_bosses = world.get_region("World 1 Bosses")
 
         world_1_bosses.add_locations(get_location_names_with_ids(["1-Castle: Bowser Killed"]), SM3DWLocation)
 
-    if world.option.boss_sanity.value == 2 or world.option.boss_sanity.value == 3:
+    if world.options.boss_sanity.value == 2 or world.options.boss_sanity.value == 3:
         world_1_bosses = world.get_region("World 1 Bosses")
 
         world_1_bosses.add_locations(get_location_names_with_ids(["1-A: Chargin' Chucks Killed"]), SM3DWLocation)
 
     #World 2-4 Bosses
-    if world.option.boss_sanity.value == 1 or world.option.boss_sanity.value == 3 and world.option.goal.value in post_world_1_goals:
+    if world.options.boss_sanity.value == 1 or world.options.boss_sanity.value == 3 and world.options.goal.value in post_world_1_goals:
         world_2_bosses = world.get_region("World 2 Bosses")
         world_3_bosses = world.get_region("World 3 Bosses")
         world_4_bosses = world.get_region("World 4 Bosses")
 
         world_2_bosses.add_locations(get_location_names_with_ids(["2-Tank: Tank Killed"]), SM3DWLocation)
         world_3_bosses.add_locations(get_location_names_with_ids(["3-Train: Pom Pom Killed"]), SM3DWLocation)
-        world_4_bosses.add_locations(get_location_names_with_ids(["4-Castle: Lava Rock Killed"]), SM3DWLocation)
+        world_4_bosses.add_locations(get_location_names_with_ids(["4-Castle: Brolder Killed"]), SM3DWLocation)
 
-    if world.option.boss_sanity.value == 2 or world.option.boss_sanity.value == 3 and world.option.goal.value in post_world_1_goals:
+    if world.options.boss_sanity.value == 2 or world.options.boss_sanity.value == 3 and world.options.goal.value in post_world_1_goals:
         world_2_bosses = world.get_region("World 2 Bosses")
         world_3_bosses = world.get_region("World 3 Bosses")
         world_4_bosses = world.get_region("World 4 Bosses")
@@ -308,7 +296,7 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         world_4_bosses.add_locations(get_location_names_with_ids(["4-B: Fire Bros Killed"]), SM3DWLocation)
 
     #World 5-6 Bosses
-    if world.option.boss_sanity.value == 1 or world.option.boss_sanity.value == 3 and world.option.goal.value in post_world_4_goals:
+    if world.options.boss_sanity.value == 1 or world.options.boss_sanity.value == 3 and world.options.goal.value in post_world_4_goals:
         world_5_bosses = world.get_region("World 5 Bosses")
         world_6_bosses = world.get_region("World 6 Bosses")
         world_castle_bosses = world.get_region("World Castle Bosses")
@@ -317,7 +305,7 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         world_6_bosses.add_locations(get_location_names_with_ids(["6-Tank: Boom Boom Killed"]), SM3DWLocation)
         world_castle_bosses.add_locations(get_location_names_with_ids(["Castle-Castle: Bowser Killed"]), SM3DWLocation)
 
-    if world.option.boss_sanity.value == 2 or world.option.boss_sanity.value == 3 and world.option.goal.value in post_world_4_goals:
+    if world.options.boss_sanity.value == 2 or world.options.boss_sanity.value == 3 and world.options.goal.value in post_world_4_goals:
         world_5_bosses = world.get_region("World 5 Bosses")
         world_6_bosses = world.get_region("World 6 Bosses")
         world_castle_bosses = world.get_region("World Castle Bosses")
@@ -331,19 +319,19 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         world_castle_bosses.add_locations(get_location_names_with_ids(["Castle-B: Prince Bully Killed"]), SM3DWLocation)
 
     #World Bowser Bosses
-    if world.option.boss_sanity.value == 1 or world.option.boss_sanity.value == 3 and world.option.goal.value in post_world_castle_goals:
+    if world.options.boss_sanity.value == 1 or world.options.boss_sanity.value == 3 and world.options.goal.value in post_world_castle_goals:
         world_bowser_bosses = world.get_region("World Bowser Bosses")
 
         world_bowser_bosses.add_locations(get_location_names_with_ids(["Bowser-Bowser: Bowser Killed"]), SM3DWLocation)
 
-    if world.option.boss_sanity.value == 2 or world.option.boss_sanity.value == 3 and world.option.goal.value in post_world_castle_goals:
+    if world.options.boss_sanity.value == 2 or world.options.boss_sanity.value == 3 and world.options.goal.value in post_world_castle_goals:
         world_bowser_bosses = world.get_region("World Bowser Bosses")
 
         world_bowser_bosses.add_locations(get_location_names_with_ids(["Bowser-A: Boss Killed"]), SM3DWLocation)
         world_bowser_bosses.add_locations(get_location_names_with_ids(["Bowser-B: Boss Dead"]), SM3DWLocation)
 
     #World Star-Flower Bosses
-    if world.option.boss_sanity.value == 2 or world.option.boss_sanity.value == 3 and world.option.goal.value in postgame_goals:
+    if world.options.boss_sanity.value == 2 or world.options.boss_sanity.value == 3 and world.options.goal.value in postgame_goals:
         world_star_bosses = world.get_region("World Star Bosses")
         world_mushroom_bosses = world.get_region("World Mushroom Bosses")
         world_flower_bosses = world.get_region("World Flower Bosses")
@@ -355,7 +343,7 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: Boom Boom Killed"]), SM3DWLocation)
         world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: Motley Bossblob Killed"]), SM3DWLocation)
 
-    #if world.option.randomize_worlds and world.option.goal.value == (Goal.option_world_1, Goal.option_world_4) :
+    #if world.options.randomize_worlds and world.options.goal.value == (Goal.option_world_1, Goal.option_world_4) :
     
 
     

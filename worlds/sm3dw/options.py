@@ -45,16 +45,20 @@ class StartingCharacter(Choice):
     
     default = 0
 
-class SplitStarsByWorld(DefaultOnToggle):
+class TotalStars(Range):
     """
-    Stars are split up by World, instead of being one Multiple McGuffins.
+    The total Number of Stars in the game. 
+    (If its above the amount of stars that you can get in your goal world, it will be lowered to the max amount of stars in that world with a note to the generation log.)
     """
-    display_name = "Split Stars By World"
+    display_name = "Total Stars"
+    range_start = 0
+    range_end = 380
+    default = 40
+
 
 class GoalCastleAccess(Range):
     """
     How much percentage of stars you need to access your goal castle.
-    (If you have Split Stars By World on then its the percentage of stars in your goal world)
     """
     
     display_name = "Goal Castle Percentage"
@@ -62,7 +66,7 @@ class GoalCastleAccess(Range):
     range_start = 0
     range_end = 100
 
-    default = 90
+    default = 70
 
 class GoldenFlagSanity(Toggle):
     """
@@ -118,7 +122,7 @@ class SM3DWOptions(PerGameCommonOptions):
     goal: Goal
     randomize_worlds: RandomizeWorlds
     starting_character: StartingCharacter
-    split_stars_by_world: SplitStarsByWorld
+    total_stars: TotalStars
     goal_castle_access: GoalCastleAccess
     golden_flag_sanity: GoldenFlagSanity
     boss_sanity: BossSanity
@@ -130,7 +134,7 @@ class SM3DWOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Gameplay Options",
-        [Goal, RandomizeWorlds, StartingCharacter, SplitStarsByWorld, GoalCastleAccess, GoldenFlagSanity, BossSanity, TrapPercentage],
+        [Goal, RandomizeWorlds, StartingCharacter, TotalStars, GoalCastleAccess, GoldenFlagSanity, BossSanity, TrapPercentage],
     ),
     OptionGroup(
         "Links to the Multiworld",
