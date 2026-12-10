@@ -787,10 +787,10 @@ def create_all_items(world: SM3DWWorld) -> None:
         itempool.append(world.create_item("Progressive World"))
         itempool.append(world.create_item("Progressive World"))
     
-    # number_of_items = len(itempool)
-    # number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
-    # needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
-    # itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
+    number_of_items = len(itempool)
+    number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
+    needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
+    itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
 
     # Submit to multiworld
     world.multiworld.itempool += itempool
