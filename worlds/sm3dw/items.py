@@ -733,7 +733,7 @@ def create_all_items(world: SM3DWWorld) -> None:
             itempool.append(world.create_item("Progressive World"))
         world.push_precollected(starting_progressive_world)    
     
-    elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_4:
+    if not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_4:
         starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
