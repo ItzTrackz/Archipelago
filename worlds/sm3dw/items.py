@@ -204,588 +204,531 @@ def create_all_items(world: SM3DWWorld) -> None:
     for i in range(world.options.total_stars.value):
         itempool.append(world.create_item("Star"))
 
-    #Randomize Worlds
-    if world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_1:
-        itempool.append(world.create_item("World 1"))
+    #Randomize Worlds 
+    worldToGoal = world.options.goal.value
+    if world.options.randomize_worlds.value:
+        if worldToGoal == Goal.option_world_1:
+            itempool.append(world.create_item("World 1"))
     
-    elif world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_4:
-        world_4_rand = world.random.randint(0, 2)
+        elif worldToGoal == Goal.option_world_4:
+            world_4_rand = world.random.randint(0, 2)
 
-        if world_4_rand == 0:
-            starting_world_1 = world.create_item("World 1")
-            world.push_precollected(starting_world_1)
-            
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-        elif world_4_rand == 1:
-            starting_world_2 = world.create_item("World 2")
-            world.push_precollected(starting_world_2)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-        elif world_4_rand == 2:
-            starting_world_3 = world.create_item("World 3")
-            world.push_precollected(starting_world_3)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 4"))
+            if world_4_rand == 0:
+                starting_world_1 = world.create_item("World 1")
+                world.push_precollected(starting_world_1)
+                
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+            elif world_4_rand == 1:
+                starting_world_2 = world.create_item("World 2")
+                world.push_precollected(starting_world_2)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+            elif world_4_rand == 2:
+                starting_world_3 = world.create_item("World 3")
+                world.push_precollected(starting_world_3)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 4"))
     
-    elif world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_castle:
-        world_castle_rand = world.randint(0, 5)
+        elif worldToGoal == Goal.option_world_castle:
+            world_castle_rand = world.randint(0, 5)
 
-        if world_castle_rand == 0:
-            starting_world_1 = world.create_item("World 1")
-            world.push_precollected(starting_world_1)
-            
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
+            if world_castle_rand == 0:
+                starting_world_1 = world.create_item("World 1")
+                world.push_precollected(starting_world_1)
+                
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
 
-        elif world_castle_rand == 1:
-            starting_world_2 = world.create_item("World 2")
-            world.push_precollected(starting_world_2)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
+            elif world_castle_rand == 1:
+                starting_world_2 = world.create_item("World 2")
+                world.push_precollected(starting_world_2)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
 
-        elif world_castle_rand == 2:
-            starting_world_3 = world.create_item("World 3")
-            world.push_precollected(starting_world_3)
+            elif world_castle_rand == 2:
+                starting_world_3 = world.create_item("World 3")
+                world.push_precollected(starting_world_3)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))    
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))    
-        
-        elif world_castle_rand == 3:
-            starting_world_4 = world.create_item("World 4")
-            world.push_precollected(starting_world_4)
+            elif world_castle_rand == 3:
+                starting_world_4 = world.create_item("World 4")
+                world.push_precollected(starting_world_4)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-        
-        elif world_castle_rand == 4:
-            starting_world_5 = world.create_item("World 5")
-            world.push_precollected(starting_world_5)
+            elif world_castle_rand == 4:
+                starting_world_5 = world.create_item("World 5")
+                world.push_precollected(starting_world_5)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-        
-        elif world_castle_rand == 5:
-            starting_world_2 = world.create_item("World 6")
-            world.push_precollected(starting_world_2)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Castle"))
+            elif world_castle_rand == 5:
+                starting_world_2 = world.create_item("World 6")
+                world.push_precollected(starting_world_2)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Castle"))
 
-    elif world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_bowser:
-        world_bowser_rand = world.random.randint(0, 6)
-        
-        if world_bowser_rand == 0:
-            starting_world_1 = world.create_item("World 1")
-            world.push_precollected(starting_world_1)
+        elif worldToGoal == Goal.option_world_bowser:
+            world_bowser_rand = world.random.randint(0, 6)
             
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
+            if world_bowser_rand == 0:
+                starting_world_1 = world.create_item("World 1")
+                world.push_precollected(starting_world_1)
+                
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
 
-        elif world_bowser_rand == 1:
-            starting_world_2 = world.create_item("World 2")
-            world.push_precollected(starting_world_2)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))   
-            
-        elif world_bowser_rand == 2:
-            starting_world_3 = world.create_item("World 3")
-            world.push_precollected(starting_world_3)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
+            elif world_bowser_rand == 1:
+                starting_world_2 = world.create_item("World 2")
+                world.push_precollected(starting_world_2)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))   
+                
+            elif world_bowser_rand == 2:
+                starting_world_3 = world.create_item("World 3")
+                world.push_precollected(starting_world_3)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
 
-        elif world_bowser_rand == 3:
-            starting_world_4 = world.create_item("World 4")
-            world.push_precollected(starting_world_4)
+            elif world_bowser_rand == 3:
+                starting_world_4 = world.create_item("World 4")
+                world.push_precollected(starting_world_4)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-        
-        elif world_bowser_rand == 4:
-            starting_world_5 = world.create_item("World 5")
-            world.push_precollected(starting_world_5)
+            elif world_bowser_rand == 4:
+                starting_world_5 = world.create_item("World 5")
+                world.push_precollected(starting_world_5)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-        
-        elif world_bowser_rand == 5:
-            starting_world_6 = world.create_item("World 6")
-            world.push_precollected(starting_world_6)
+            elif world_bowser_rand == 5:
+                starting_world_6 = world.create_item("World 6")
+                world.push_precollected(starting_world_6)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-        
-        elif world_bowser_rand == 6:
-            starting_world_castle = world.create_item("World Castle")
-            world.push_precollected(starting_world_castle)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Bowser"))
+            elif world_bowser_rand == 6:
+                starting_world_castle = world.create_item("World Castle")
+                world.push_precollected(starting_world_castle)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Bowser"))
     
-    elif world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_flower:
-        world_flower_rand = world.random.randint(0, 9)
+        elif worldToGoal == Goal.option_world_flower:
+            world_flower_rand = world.random.randint(0, 9)
 
-        if world_flower_rand == 0:
-            starting_world_1 = world.create_item("World 1")
-            world.push_precollected(starting_world_1)
+            if world_flower_rand == 0:
+                starting_world_1 = world.create_item("World 1")
+                world.push_precollected(starting_world_1)
+                
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 1:
-            starting_world_2 = world.create_item("World 2")
-            world.push_precollected(starting_world_2)
+            elif world_flower_rand == 1:
+                starting_world_2 = world.create_item("World 2")
+                world.push_precollected(starting_world_2)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 2:
-            starting_world_3 = world.create_item("World 3")
-            world.push_precollected(starting_world_3)
+            elif world_flower_rand == 2:
+                starting_world_3 = world.create_item("World 3")
+                world.push_precollected(starting_world_3)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 3:
-            starting_world_4 = world.create_item("World 4")
-            world.push_precollected(starting_world_4)
+            elif world_flower_rand == 3:
+                starting_world_4 = world.create_item("World 4")
+                world.push_precollected(starting_world_4)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 4:
-            starting_world_5 = world.create_item("World 5")
-            world.push_precollected(starting_world_5)
+            elif world_flower_rand == 4:
+                starting_world_5 = world.create_item("World 5")
+                world.push_precollected(starting_world_5)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 5:
-            starting_world_6 = world.create_item("World 6")
-            world.push_precollected(starting_world_6)
+            elif world_flower_rand == 5:
+                starting_world_6 = world.create_item("World 6")
+                world.push_precollected(starting_world_6)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 6:
-            starting_world_castle = world.create_item("World Castle")
-            world.push_precollected(starting_world_castle)
+            elif world_flower_rand == 6:
+                starting_world_castle = world.create_item("World Castle")
+                world.push_precollected(starting_world_castle)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 7:
-            starting_world_bowser = world.create_item("World Bowser")
-            world.push_precollected(starting_world_bowser)
+            elif world_flower_rand == 7:
+                starting_world_bowser = world.create_item("World Bowser")
+                world.push_precollected(starting_world_bowser)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-        
-        elif world_flower_rand == 8:
-            starting_world_star = world.create_item("World Star")
-            world.push_precollected(starting_world_star)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
+            elif world_flower_rand == 8:
+                starting_world_star = world.create_item("World Star")
+                world.push_precollected(starting_world_star)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
 
-        elif world_flower_rand == 9:
-            starting_world_flower = world.create_item("World Mushroom")
-            world.push_precollected(starting_world_flower)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Flower"))
+            elif world_flower_rand == 9:
+                starting_world_flower = world.create_item("World Mushroom")
+                world.push_precollected(starting_world_flower)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Flower"))
 
-    elif world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_crown:
-        world_crown_rand = world.random.randint(0, 10)
+        elif worldToGoal == Goal.option_world_crown:
+            world_crown_rand = world.random.randint(0, 10)
 
-        if world_crown_rand == 0:
-            starting_world_1 = world.create_item("World 1")
-            world.push_precollected(starting_world_1)
+            if world_crown_rand == 0:
+                starting_world_1 = world.create_item("World 1")
+                world.push_precollected(starting_world_1)
+                
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 1:
-            starting_world_2 = world.create_item("World 2")
-            world.push_precollected(starting_world_2)
+            elif world_crown_rand == 1:
+                starting_world_2 = world.create_item("World 2")
+                world.push_precollected(starting_world_2)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 2:
-            starting_world_3 = world.create_item("World 3")
-            world.push_precollected(starting_world_3)
+            elif world_crown_rand == 2:
+                starting_world_3 = world.create_item("World 3")
+                world.push_precollected(starting_world_3)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 3:
-            starting_world_4 = world.create_item("World 4")
-            world.push_precollected(starting_world_4)
+            elif world_crown_rand == 3:
+                starting_world_4 = world.create_item("World 4")
+                world.push_precollected(starting_world_4)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 4:
-            starting_world_5 = world.create_item("World 5")
-            world.push_precollected(starting_world_5)
+            elif world_crown_rand == 4:
+                starting_world_5 = world.create_item("World 5")
+                world.push_precollected(starting_world_5)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 5:
-            starting_world_6 = world.create_item("World 6")
-            world.push_precollected(starting_world_6)
+            elif world_crown_rand == 5:
+                starting_world_6 = world.create_item("World 6")
+                world.push_precollected(starting_world_6)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 6:
-            starting_world_castle = world.create_item("World Castle")
-            world.push_precollected(starting_world_castle)
+            elif world_crown_rand == 6:
+                starting_world_castle = world.create_item("World Castle")
+                world.push_precollected(starting_world_castle)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 7:
-            starting_world_bowser = world.create_item("World Bowser")
-            world.push_precollected(starting_world_bowser)
+            elif world_crown_rand == 7:
+                starting_world_bowser = world.create_item("World Bowser")
+                world.push_precollected(starting_world_bowser)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
             
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-        
-        elif world_crown_rand == 8:
-            starting_world_star = world.create_item("World Star")
-            world.push_precollected(starting_world_star)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
-            
-        elif world_crown_rand == 9:
-            starting_world_flower = world.create_item("World Flower")
-            world.push_precollected(starting_world_flower)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Mushroom"))
-            itempool.append(world.create_item("World Crown"))
+            elif world_crown_rand == 8:
+                starting_world_star = world.create_item("World Star")
+                world.push_precollected(starting_world_star)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
+                
+            elif world_crown_rand == 9:
+                starting_world_flower = world.create_item("World Flower")
+                world.push_precollected(starting_world_flower)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Mushroom"))
+                itempool.append(world.create_item("World Crown"))
 
-        elif world_crown_rand == 10:
-            starting_world_mush = world.create_item("World Mushroom")
-            world.push_precollected(starting_world_mush)
-            
-            itempool.append(world.create_item("World 1"))
-            itempool.append(world.create_item("World 2"))
-            itempool.append(world.create_item("World 3"))
-            itempool.append(world.create_item("World 4"))
-            itempool.append(world.create_item("World 6"))
-            itempool.append(world.create_item("World Castle"))
-            itempool.append(world.create_item("World Bowser"))
-            itempool.append(world.create_item("World Star"))
-            itempool.append(world.create_item("World 5"))
-            itempool.append(world.create_item("World Flower"))
-            itempool.append(world.create_item("World Crown"))
+            elif world_crown_rand == 10:
+                starting_world_mush = world.create_item("World Mushroom")
+                world.push_precollected(starting_world_mush)
+                
+                itempool.append(world.create_item("World 1"))
+                itempool.append(world.create_item("World 2"))
+                itempool.append(world.create_item("World 3"))
+                itempool.append(world.create_item("World 4"))
+                itempool.append(world.create_item("World 6"))
+                itempool.append(world.create_item("World Castle"))
+                itempool.append(world.create_item("World Bowser"))
+                itempool.append(world.create_item("World Star"))
+                itempool.append(world.create_item("World 5"))
+                itempool.append(world.create_item("World Flower"))
+                itempool.append(world.create_item("World Crown"))
     
-    elif not world.options.randomize_worlds and world.options.goal.value == Goal.option_world_1:
+    else: # No other options encompass the main else block. No need to run a comparison here
+        totalProgressiveWorlds = worldToGoal - 1
         starting_progressive_world = world.create_item("Progressive World")
-        world.push_precollected(starting_progressive_world)
-    
-    elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_4:
-        starting_progressive_world = world.create_item("Progressive World")
-        world.push_precollected(starting_progressive_world)
-
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-    
-    elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_castle:
-        starting_progressive_world = world.create_item("Progressive World")
-        world.push_precollected(starting_progressive_world)
-
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-    
-    elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_bowser:
-        starting_progressive_world = world.create_item("Progressive World")
-        world.push_precollected(starting_progressive_world)
-
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-    
-    elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_flower:
-        starting_progressive_world = world.create_item("Progressive World")
-        world.push_precollected(starting_progressive_world)
-
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-
-    elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_crown:
-        starting_progressive_world = world.create_item("Progressive World")
-        world.push_precollected(starting_progressive_world)
-
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
+        for i in range(worldToGoal):
+            itempool.append(world.create_item("Progressive World"))
+        world.push_precollected(starting_progressive_world)    
     
     number_of_items = len(itempool)
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
