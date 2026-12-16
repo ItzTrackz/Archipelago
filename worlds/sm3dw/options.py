@@ -45,6 +45,14 @@ class StartingCharacter(Choice):
     
     default = 0
 
+class CharacterSanity(Toggle):
+    """
+    Splits the Level Clears into the characters you play them as. (eg. 1-1: Level Clear (Mario), 1-1: Level Clear (Luigi))
+    This is on top of the already existing Level Clear checks that are in the game. (eg. 1-1: Level Clear)
+    """
+
+    display_name = "Character Sanity"
+
 class TotalStars(Range):
     """
     The total Number of Stars in the game. 
@@ -122,6 +130,7 @@ class SM3DWOptions(PerGameCommonOptions):
     goal: Goal
     randomize_worlds: RandomizeWorlds
     starting_character: StartingCharacter
+    character_sanity: CharacterSanity
     total_stars: TotalStars
     goal_castle_access: GoalCastleAccess
     golden_flag_sanity: GoldenFlagSanity
@@ -134,7 +143,7 @@ class SM3DWOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Gameplay Options",
-        [Goal, RandomizeWorlds, StartingCharacter, TotalStars, GoalCastleAccess, GoldenFlagSanity, BossSanity, TrapPercentage],
+        [Goal, RandomizeWorlds, StartingCharacter, CharacterSanity, TotalStars, GoalCastleAccess, GoldenFlagSanity, BossSanity, TrapPercentage],
     ),
     OptionGroup(
         "Links to the Multiworld",

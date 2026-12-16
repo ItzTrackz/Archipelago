@@ -48,6 +48,13 @@ def location_name_with_id(levelv: str, world: SM3DWWorld):
         level[f"{levelv}: Gold Flag"] = LocData(yeshello)
         yeshello += 1
 
+    if world.options.character_sanity.value:
+        level[f"{levelv}: Level Clear (Mario)"] = LocData(yeshello)
+        level[f"{levelv}: Level Clear (Luigi)"] = LocData(yeshello)
+        level[f"{levelv}: Level Clear (Peach)"] = LocData(yeshello)
+        level[f"{levelv}: Level Clear (Toad)"] = LocData(yeshello)
+        level[f"{levelv}: Level Clear (Rosalina)"] = LocData(yeshello)
+        yeshello += 5
     return level
 
 LOCATION_NAME_TO_ID = {
@@ -206,6 +213,8 @@ def create_regular_locations(world: SM3DWWorld) -> None:
 
 
     for level in world_levels["World 1"]:
+        print(level_locations[level])
+        print(level)
         world_1.add_locations(level_locations[level], SM3DWLocation)
 
     if world.options.goal.value in post_world_1_goals: 
@@ -332,8 +341,6 @@ def create_regular_locations(world: SM3DWWorld) -> None:
 
     #World Star-Flower Bosses
     if world.options.boss_sanity.value == 2 or world.options.boss_sanity.value == 3 and world.options.goal.value in postgame_goals:
-        world_star_bosses = world.get_region("World Star Bosses")
-        world_mushroom_bosses = world.get_region("World Mushroom Bosses")
         world_flower_bosses = world.get_region("World Flower Bosses")
 
         world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: King Ka-Thunk Killed"]), SM3DWLocation)
@@ -341,10 +348,7 @@ def create_regular_locations(world: SM3DWWorld) -> None:
         world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: Brolder Killed"]), SM3DWLocation)
         world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: Hisstocrats Killed"]), SM3DWLocation)
         world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: Boom Boom Killed"]), SM3DWLocation)
-        world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: Motley Bossblob Killed"]), SM3DWLocation)
-
-    #if world.options.randomize_worlds and world.options.goal.value == (Goal.option_world_1, Goal.option_world_4) :
-    
+        world_flower_bosses.add_locations(get_location_names_with_ids(["Flower-12: Motley Bossblob Killed"]), SM3DWLocation)    
 
     
     

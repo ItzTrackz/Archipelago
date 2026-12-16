@@ -98,6 +98,7 @@ filler = {
     "15-UP": ItemData(47, IC.filler, ItemGroup.FILLER),
     "Random Powerup": ItemData(48, IC.filler, ItemGroup.FILLER),
     "Fill up Extra Power-Up Slot": ItemData(49, IC.filler, ItemGroup.FILLER),
+    "Raspberry Colored Star Coin": ItemData(105, IC.filler, ItemGroup.FILLER),
 }
 
 traps = {
@@ -123,7 +124,7 @@ def get_random_filler_item_name(world: SM3DWWorld) -> str:
         else:
             return "Smol Trap"    
 
-    rand_filler = world.random.randint(0, 3)
+    rand_filler = world.random.randint(0, 4)
 
     if rand_filler == 0:
         return "1-UP"
@@ -131,8 +132,10 @@ def get_random_filler_item_name(world: SM3DWWorld) -> str:
         return "15-UP"
     elif rand_filler == 2:
         return "Random Powerup"
-    else:
+    elif rand_filler == 3:
         return "Fill up Extra Power-Up Slot"
+    else:
+        return "Raspberry Colored Star Coin"
 
 def create_item_with_correct_classification(world: SM3DWWorld, name: str) -> SM3DWItem:
     classification = item_table[name].classification
@@ -729,71 +732,52 @@ def create_all_items(world: SM3DWWorld) -> None:
         starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
+        for i in range(3):
+            itempool.append(world.create_item("Progressive World"))
     
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_castle:
         starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
+        for i in range(6):
+            itempool.append(world.create_item("Progressive World"))
     
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_bowser:
         starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
+        for i in range(7):
+            itempool.append(world.create_item("Progressive World"))
     
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_flower:
         starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
+        for i in range(10):
+            itempool.append(world.create_item("Progressive World"))
 
     elif not world.options.randomize_worlds.value and world.options.goal.value == Goal.option_world_crown:
         starting_progressive_world = world.create_item("Progressive World")
         world.push_precollected(starting_progressive_world)
 
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-        itempool.append(world.create_item("Progressive World"))
-    
+        for i in range(11):
+            itempool.append(world.create_item("Progressive World"))
+
+    # print(itempool)
+
     number_of_items = len(itempool)
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
     needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
     itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
 
+    # print(number_of_items)
+    # print(number_of_unfilled_locations)
+    # print(len(itempool))
+    # print(len(world.multiworld.itempool))
+
     # Submit to multiworld
     world.multiworld.itempool += itempool
+
         
             
             

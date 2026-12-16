@@ -47,6 +47,15 @@ class SM3DWWorld(World):
 
     origin_region_name = "World Map"
 
+    def pre_fill(self) -> None:
+        print(len(self.multiworld.itempool))
+        print(len(self.multiworld.regions))
+        print(len(self.multiworld.get_unfilled_locations(self.player)))
+        total_locations = 0
+        for region in self.multiworld.regions:
+            total_locations += len(region.locations)
+        print(total_locations)
+
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
